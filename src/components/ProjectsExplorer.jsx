@@ -93,42 +93,42 @@ export function ProjectsExplorer({
   };
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+    <section id="projects" className="mx-auto max-w-7xl border-t border-[#dce2e3] px-5 py-14 sm:px-8">
+      <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
-          <span className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase">
+          <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#52758a] uppercase">
             {t.projects.eyebrow}
           </span>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#18232d] sm:text-4xl">
             {t.projects.title}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">{t.projects.subtitle}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#62717b]">{t.projects.subtitle}</p>
         </div>
 
-        <div className="font-mono text-xs text-zinc-400">
+        <div className="font-mono text-xs text-[#78858c]">
           {t.projects.showing}{' '}
-          <span className="font-semibold text-zinc-100">{filteredRepos.length}</span> {t.projects.of}{' '}
-          <span className="text-zinc-300">{baseRepos.length}</span> {t.projects.reposLabel}
+          <span className="font-semibold text-[#18232d]">{filteredRepos.length}</span> {t.projects.of}{' '}
+          <span className="text-[#45545d]">{baseRepos.length}</span> {t.projects.reposLabel}
         </div>
       </div>
 
-      <div className="mb-6 rounded-2xl border border-white/[0.08] bg-[#111114] p-4">
+      <div className="mb-6 rounded-xl border border-[#dce2e3] bg-white p-4 sm:p-5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="relative flex-1">
-            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-zinc-500" />
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#87949b]" />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={t.projects.searchPlaceholder}
-              className="w-full rounded-lg border border-white/[0.08] bg-black/40 py-2.5 pr-9 pl-10 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-zinc-500"
+              className="w-full rounded-md border border-[#dce2e3] bg-[#f7f9f8] py-2.5 pr-9 pl-10 text-sm text-[#18232d] placeholder-[#8c999f] outline-none transition focus:border-[#7796a3]"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                aria-label="Clear search"
-                className="absolute top-1/2 right-3 -translate-y-1/2 text-zinc-500 hover:text-zinc-200 cursor-pointer"
+                aria-label={t.projects.clearSearch}
+                className="absolute top-1/2 right-3 -translate-y-1/2 text-[#87949b] hover:text-[#18232d] cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -137,18 +137,18 @@ export function ProjectsExplorer({
 
           <div className="flex flex-wrap items-center gap-2.5">
             <div className="relative flex items-center">
-              <Code2 className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-zinc-500" />
+              <Code2 className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[#87949b]" />
               <select
                 value={selectedLanguage}
                 onChange={(e) => setSelectedLanguage(e.target.value)}
                 aria-label={t.projects.allLanguages}
-                className="rounded-lg border border-white/[0.08] bg-black/40 py-2.5 pr-8 pl-8 text-xs font-medium text-zinc-200 outline-none transition focus:border-zinc-500 cursor-pointer"
+                className="rounded-md border border-[#dce2e3] bg-[#f7f9f8] py-2.5 pr-8 pl-8 text-xs font-medium text-[#45545d] outline-none transition focus:border-[#7796a3] cursor-pointer"
               >
-                <option value="all" className="bg-zinc-900">
+                <option value="all">
                   {t.projects.allLanguages}
                 </option>
                 {languages.map((item) => (
-                  <option key={item.name} value={item.name} className="bg-zinc-900">
+                  <option key={item.name} value={item.name}>
                     {item.name} ({item.count})
                   </option>
                 ))}
@@ -156,23 +156,23 @@ export function ProjectsExplorer({
             </div>
 
             <div className="relative flex items-center">
-              <SlidersHorizontal className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-zinc-500" />
+              <SlidersHorizontal className="pointer-events-none absolute left-3 h-3.5 w-3.5 text-[#87949b]" />
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort repositories"
-                className="rounded-lg border border-white/[0.08] bg-black/40 py-2.5 pr-8 pl-8 text-xs font-medium text-zinc-200 outline-none transition focus:border-zinc-500 cursor-pointer"
+                className="rounded-md border border-[#dce2e3] bg-[#f7f9f8] py-2.5 pr-8 pl-8 text-xs font-medium text-[#45545d] outline-none transition focus:border-[#7796a3] cursor-pointer"
               >
-                <option value="recent" className="bg-zinc-900">
+                <option value="recent">
                   {t.projects.sortRecent}
                 </option>
-                <option value="stars" className="bg-zinc-900">
+                <option value="stars">
                   {t.projects.sortStars}
                 </option>
-                <option value="size" className="bg-zinc-900">
+                <option value="size">
                   {t.projects.sortSize}
                 </option>
-                <option value="name" className="bg-zinc-900">
+                <option value="name">
                   {t.projects.sortName}
                 </option>
               </select>
@@ -180,7 +180,7 @@ export function ProjectsExplorer({
           </div>
         </div>
 
-        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-3.5">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e9e9] pt-4">
           <div className="flex flex-wrap gap-1.5">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
@@ -193,14 +193,14 @@ export function ProjectsExplorer({
                   onClick={() => setCategory(cat)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-medium transition cursor-pointer ${
                     active
-                      ? 'bg-zinc-100 text-zinc-950'
-                      : 'border border-white/[0.07] bg-white/[0.02] text-zinc-300 hover:border-white/20 hover:text-white'
+                      ? 'bg-[#1d3c50] text-white'
+                      : 'border border-[#e0e6e6] bg-white text-[#53616b] hover:border-[#afc0c6] hover:text-[#1d3c50]'
                   }`}
                 >
                   <span>{label}</span>
                   <span
                     className={`font-mono text-[10px] ${
-                      active ? 'text-zinc-600' : 'text-zinc-500'
+                      active ? 'text-[#c6d6dc]' : 'text-[#87949b]'
                     }`}
                   >
                     {count}
@@ -210,12 +210,12 @@ export function ProjectsExplorer({
             })}
           </div>
 
-          <label className="inline-flex items-center gap-2 text-xs text-zinc-400 select-none cursor-pointer">
+          <label className="inline-flex items-center gap-2 text-xs text-[#687780] select-none cursor-pointer">
             <input
               type="checkbox"
               checked={showMeta}
               onChange={(e) => setShowMeta(e.target.checked)}
-              className="h-3.5 w-3.5 rounded border-white/20 bg-black accent-zinc-200 cursor-pointer"
+              className="h-3.5 w-3.5 rounded border-[#bdc9cc] bg-white accent-[#315f78] cursor-pointer"
             />
             <span>{t.projects.showMeta}</span>
           </label>
@@ -223,17 +223,17 @@ export function ProjectsExplorer({
       </div>
 
       {filteredRepos.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-[#111114] px-6 py-16 text-center">
-          <FolderGit2 className="h-9 w-9 text-zinc-600" />
-          <h3 className="mt-4 font-display text-base font-semibold text-zinc-200">
+        <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-[#cbd5d7] bg-white px-6 py-16 text-center">
+          <FolderGit2 className="h-9 w-9 text-[#82929a]" />
+          <h3 className="mt-4 font-display text-base font-semibold text-[#34444f]">
             {t.projects.emptyTitle}
           </h3>
-          <p className="mt-1 text-sm text-zinc-500">{t.projects.emptySubtitle}</p>
+          <p className="mt-1 text-sm text-[#78858c]">{t.projects.emptySubtitle}</p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-5 rounded-lg bg-zinc-100 px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white cursor-pointer"
+              className="mt-5 rounded-md bg-[#1d3c50] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#274d63] cursor-pointer"
             >
               {t.projects.clearFilters}
             </button>
@@ -250,11 +250,11 @@ export function ProjectsExplorer({
               <BentoCard
                 key={repo.id || repo.name}
                 onClick={() => onOpenRepo(repo)}
-                className="group flex cursor-pointer flex-col justify-between p-5 transition hover:-translate-y-0.5"
+                className="group flex cursor-pointer flex-col justify-between p-5 transition-colors"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
-                    <span className="rounded-md border border-white/[0.07] bg-white/[0.02] px-2 py-0.5 text-[11px] font-medium text-zinc-400">
+                    <span className="text-[10px] font-semibold tracking-[0.08em] text-[#52758a] uppercase">
                       {categoryLabel}
                     </span>
 
@@ -264,26 +264,26 @@ export function ProjectsExplorer({
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
                       aria-label={`Open ${repo.name} on GitHub`}
-                      className="rounded-lg p-1 text-zinc-500 transition hover:bg-white/[0.06] hover:text-zinc-100"
+                      className="rounded-md p-1 text-[#87949b] transition hover:bg-[#eef2f1] hover:text-[#1d3c50]"
                     >
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
 
-                  <h3 className="mt-3 font-display text-base font-semibold leading-snug text-zinc-100 transition group-hover:text-white">
+                  <h3 className="mt-3 font-display text-base font-semibold leading-snug text-[#18232d] transition group-hover:text-[#315f78]">
                     {title}
                   </h3>
-                  <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-500">{repo.name}</p>
+                  <p className="mt-1 truncate font-mono text-[10px] text-[#87949b]">{repo.name}</p>
 
-                  <p className="mt-2.5 line-clamp-3 text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-3 line-clamp-3 text-xs leading-5 text-[#62717b]">
                     {description}
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-white/[0.06] pt-3.5 text-[11px] text-zinc-500">
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-[#e5e9e9] pt-3.5 text-[11px] text-[#78858c]">
                   <div className="flex items-center gap-2.5">
                     {repo.language ? (
-                      <span className="inline-flex items-center gap-1.5 font-mono text-zinc-300">
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[#45545d]">
                         <span
                           className="h-2 w-2 rounded-full"
                           style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a1a1aa' }}
@@ -291,10 +291,10 @@ export function ProjectsExplorer({
                         {repo.language}
                       </span>
                     ) : (
-                      <span className="font-mono text-zinc-500">{formatRepoSize(repo.size)}</span>
+                      <span className="font-mono text-[#78858c]">{formatRepoSize(repo.size)}</span>
                     )}
                     {repo.stargazers_count > 0 && (
-                      <span className="inline-flex items-center gap-1 font-mono text-zinc-300">
+                      <span className="inline-flex items-center gap-1 font-mono text-[#53616b]">
                         <Star className="h-3 w-3" />
                         {repo.stargazers_count}
                       </span>
@@ -303,7 +303,7 @@ export function ProjectsExplorer({
 
                   <div className="flex items-center gap-2">
                     <span className="font-mono">{formatRelativeTime(repo.pushed_at, t.time)}</span>
-                    <span className="inline-flex items-center gap-1 text-zinc-300 opacity-0 transition group-hover:opacity-100">
+                    <span className="inline-flex items-center gap-1 text-[#315f78] opacity-0 transition group-hover:opacity-100">
                       <BookOpen className="h-3 w-3" />
                     </span>
                   </div>

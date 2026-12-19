@@ -25,20 +25,20 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
   if (featuredRepos.length === 0) return null;
 
   return (
-    <section id="featured" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+    <section id="featured" className="mx-auto max-w-7xl border-t border-[#dce2e3] px-5 py-14 sm:px-8">
+      <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <span className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase">
+          <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#52758a] uppercase">
             {t.featured.eyebrow}
           </span>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#18232d] sm:text-4xl">
             {t.featured.title}
           </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">{t.featured.subtitle}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#62717b]">{t.featured.subtitle}</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
         {featuredRepos.map((repo) => {
           const curated = CURATED_REPO_META[repo.name];
           const title = formatRepoTitle(repo.name, lang);
@@ -56,42 +56,42 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
             <BentoCard
               key={repo.id || repo.name}
               onClick={() => onOpenRepo(repo)}
-              className="group flex cursor-pointer flex-col justify-between p-6 transition hover:-translate-y-0.5"
+              className="group flex cursor-pointer flex-col justify-between p-6 transition-colors sm:p-7"
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
+                  <span className="text-[11px] font-semibold tracking-[0.08em] text-[#52758a] uppercase">
                     {categoryLabel}
                   </span>
 
-                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-500">
+                  <div className="flex items-center gap-3 font-mono text-xs text-[#78858c]">
                     {repo.stargazers_count > 0 && (
-                      <span className="inline-flex items-center gap-1 text-zinc-300">
-                        <Star className="h-3.5 w-3.5" />
+                      <span className="inline-flex items-center gap-1 text-[#53616b]">
+                        <Star className="h-3.5 w-3.5 text-[#8b7853]" />
                         {repo.stargazers_count}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3" />
+                      <Clock className="h-3 w-3 text-[#89969c]" />
                       {formatRelativeTime(repo.pushed_at, t.time)}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-zinc-100 transition group-hover:text-white sm:text-xl">
+                <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-[#18232d] transition group-hover:text-[#315f78] sm:text-xl">
                   {title}
                 </h3>
-                <p className="mt-0.5 truncate font-mono text-xs text-zinc-500">{repo.name}</p>
+                <p className="mt-1 truncate font-mono text-[11px] text-[#87949b]">{repo.name}</p>
 
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-zinc-400">
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#62717b]">
                   {description}
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e9e9] pt-4">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {repo.language && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-black/40 px-2 py-0.5 font-mono text-[11px] text-zinc-200">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#45545d]">
                       <span
                         className="h-2 w-2 rounded-full"
                         style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a1a1aa' }}
@@ -102,7 +102,7 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
                   {tags.slice(0, 2).map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md bg-white/[0.04] px-2 py-0.5 text-[11px] text-zinc-400"
+                      className="border-l border-[#dce2e3] pl-2 text-[11px] text-[#78858c]"
                     >
                       {tag}
                     </span>
@@ -116,9 +116,9 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
                       e.stopPropagation();
                       onOpenRepo(repo);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#d6dfe1] bg-white px-2.5 py-1.5 text-xs font-medium text-[#45545d] transition hover:border-[#afc0c6] hover:text-[#1d3c50] cursor-pointer"
                   >
-                    <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
+                    <BookOpen className="h-3.5 w-3.5 text-[#7b8990]" />
                     {t.featured.readMore}
                   </button>
                   <a
@@ -126,7 +126,7 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-transparent px-2.5 py-1 text-xs font-medium text-zinc-400 transition hover:border-white/20 hover:text-zinc-100"
+                    className="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-1.5 text-xs font-medium text-[#687780] transition hover:text-[#1d3c50]"
                   >
                     {t.featured.openGithub}
                     <ArrowUpRight className="h-3.5 w-3.5" />

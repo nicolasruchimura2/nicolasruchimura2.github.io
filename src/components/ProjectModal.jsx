@@ -112,22 +112,22 @@ export function ProjectModal({ repo, lang, t, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#18232d]/45 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        className="animate-fade-up relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#111114] shadow-2xl"
+        className="relative flex max-h-[88vh] w-full max-w-3xl flex-col overflow-hidden rounded-xl border border-[#dce2e3] bg-white shadow-2xl shadow-[#17242b]/20"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="border-b border-white/[0.08] p-5 sm:p-6">
+        <div className="border-b border-[#e1e6e6] p-5 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 {repo.language && (
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-white/[0.04] px-2 py-0.5 font-mono text-xs text-zinc-200">
+                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#dce2e3] bg-[#f7f9f8] px-2 py-0.5 font-mono text-xs text-[#45545d]">
                     <span
                       className="h-2 w-2 rounded-full"
                       style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a1a1aa' }}
@@ -135,20 +135,20 @@ export function ProjectModal({ repo, lang, t, onClose }) {
                     {repo.language}
                   </span>
                 )}
-                <span className="truncate font-mono text-xs text-zinc-500">
+                <span className="truncate font-mono text-xs text-[#78858c]">
                   {GITHUB_USERNAME}/{repo.name}
                 </span>
               </div>
 
               <h3
                 id="project-modal-title"
-                className="mt-2 font-display text-xl font-bold text-white sm:text-2xl"
+                className="mt-2 font-display text-xl font-semibold text-[#18232d] sm:text-2xl"
               >
                 {title}
               </h3>
 
               {description && (
-                <p className="mt-2 text-sm leading-relaxed text-zinc-400">{description}</p>
+                <p className="mt-2 text-sm leading-relaxed text-[#62717b]">{description}</p>
               )}
             </div>
 
@@ -156,27 +156,27 @@ export function ProjectModal({ repo, lang, t, onClose }) {
               type="button"
               onClick={onClose}
               aria-label={t.modal.close}
-              className="shrink-0 rounded-lg border border-white/10 bg-white/[0.04] p-2 text-zinc-400 transition hover:border-white/25 hover:text-white cursor-pointer"
+              className="shrink-0 rounded-md border border-[#dce2e3] bg-[#f7f9f8] p-2 text-[#687780] transition hover:border-[#afc0c6] hover:text-[#18232d] cursor-pointer"
             >
               <X className="h-4 w-4" />
             </button>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-zinc-400">
+          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-[#687780]">
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-zinc-500" />
-              {t.modal.created}: <strong className="text-zinc-200">{formatShortDate(repo.created_at, lang)}</strong>
+              <Calendar className="h-3.5 w-3.5 text-[#87949b]" />
+              {t.modal.created}: <strong className="text-[#34444f]">{formatShortDate(repo.created_at, lang)}</strong>
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-zinc-500" />
-              {t.modal.updated}: <strong className="text-zinc-200">{formatShortDate(repo.pushed_at, lang)}</strong>
+              <Calendar className="h-3.5 w-3.5 text-[#87949b]" />
+              {t.modal.updated}: <strong className="text-[#34444f]">{formatShortDate(repo.pushed_at, lang)}</strong>
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono">
-              <GitBranch className="h-3.5 w-3.5 text-zinc-500" />
+              <GitBranch className="h-3.5 w-3.5 text-[#87949b]" />
               {repo.default_branch || 'main'}
             </span>
             <span className="inline-flex items-center gap-1.5 font-mono">
-              <HardDrive className="h-3.5 w-3.5 text-zinc-500" />
+              <HardDrive className="h-3.5 w-3.5 text-[#87949b]" />
               {formatRepoSize(repo.size)}
             </span>
           </div>
@@ -186,7 +186,7 @@ export function ProjectModal({ repo, lang, t, onClose }) {
               href={repo.html_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-3.5 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-white"
+              className="inline-flex items-center gap-2 rounded-md bg-[#1d3c50] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#274d63]"
             >
               {t.modal.openRepo}
               <ExternalLink className="h-3.5 w-3.5" />
@@ -197,7 +197,7 @@ export function ProjectModal({ repo, lang, t, onClose }) {
                 href={safeHomepage}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/15 bg-white/[0.05] px-3.5 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/[0.1]"
+                className="inline-flex items-center gap-2 rounded-md border border-[#d6dfe1] bg-white px-3.5 py-2 text-xs font-semibold text-[#45545d] transition hover:bg-[#f4f7f6]"
               >
                 {t.modal.openDemo}
                 <ExternalLink className="h-3.5 w-3.5" />
@@ -207,16 +207,16 @@ export function ProjectModal({ repo, lang, t, onClose }) {
             <button
               type="button"
               onClick={handleCopyClone}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.03] px-3.5 py-2 font-mono text-xs text-zinc-300 transition hover:border-white/25 hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-md border border-[#dce2e3] bg-[#f7f9f8] px-3.5 py-2 font-mono text-xs text-[#53616b] transition hover:border-[#afc0c6] hover:text-[#1d3c50] cursor-pointer"
             >
               {copiedClone ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-zinc-100" />
-                  <span className="text-zinc-100">{t.modal.cloned}</span>
+                  <Check className="h-3.5 w-3.5 text-[#315f78]" />
+                  <span className="text-[#315f78]">{t.modal.cloned}</span>
                 </>
               ) : (
                 <>
-                  <Copy className="h-3.5 w-3.5 text-zinc-400" />
+                  <Copy className="h-3.5 w-3.5 text-[#87949b]" />
                   <span>{t.modal.copyClone}</span>
                 </>
               )}
@@ -225,18 +225,18 @@ export function ProjectModal({ repo, lang, t, onClose }) {
         </div>
 
         <div className="flex-1 overflow-y-auto p-5 sm:p-6">
-          <div className="mb-3 flex items-center gap-2 font-mono text-xs text-zinc-500">
-            <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
+          <div className="mb-3 flex items-center gap-2 font-mono text-xs text-[#78858c]">
+            <BookOpen className="h-3.5 w-3.5 text-[#687780]" />
             <span>README.md</span>
           </div>
 
           {loadingReadme ? (
-            <div className="flex items-center gap-3 rounded-xl border border-white/[0.06] bg-black/30 p-6 text-sm text-zinc-400">
-              <Loader2 className="h-4 w-4 animate-spin text-zinc-300" />
+            <div className="flex items-center gap-3 rounded-lg border border-[#e1e6e6] bg-[#f7f9f8] p-6 text-sm text-[#687780]">
+              <Loader2 className="h-4 w-4 animate-spin text-[#315f78]" />
               <span>{t.modal.loadingReadme}</span>
             </div>
           ) : readme ? (
-            <div className="readme-prose rounded-xl border border-white/[0.06] bg-black/30 p-5">
+            <div className="readme-prose rounded-lg border border-[#e1e6e6] bg-[#fbfcfb] p-5">
               <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 components={{
@@ -249,12 +249,12 @@ export function ProjectModal({ repo, lang, t, onClose }) {
               </ReactMarkdown>
             </div>
           ) : (
-            <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-white/10 bg-black/25 px-6 py-10 text-center">
-              <FileCode2 className="h-8 w-8 text-zinc-600" />
-              <h4 className="mt-3 font-display text-sm font-semibold text-zinc-200">
+            <div className="flex flex-col items-center justify-center rounded-lg border border-dashed border-[#cbd5d7] bg-[#fbfcfb] px-6 py-10 text-center">
+              <FileCode2 className="h-8 w-8 text-[#82929a]" />
+              <h4 className="mt-3 font-display text-sm font-semibold text-[#34444f]">
                 {t.modal.noReadmeTitle}
               </h4>
-              <p className="mt-1 max-w-md text-xs leading-relaxed text-zinc-500">
+              <p className="mt-1 max-w-md text-xs leading-relaxed text-[#78858c]">
                 {t.modal.noReadmeText}
               </p>
             </div>
