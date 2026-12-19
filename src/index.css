@@ -2,56 +2,65 @@
 
 @layer base {
   :root {
-    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-    --font-display: 'Space Grotesk', 'Inter', system-ui, sans-serif;
-    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --font-sans: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-padding-top: 6rem;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #0a0a0c;
-    color: #f4f4f5;
+    background-color: #101518;
+    color: #e8edef;
     overflow-x: hidden;
+    font-feature-settings: 'kern';
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 
   .font-mono {
     font-family: var(--font-mono);
   }
+
+  button,
+  input,
+  select {
+    font: inherit;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid #9bb9c3;
+    outline-offset: 3px;
+  }
 }
 
 .bento-card {
   position: relative;
-  background: #111114;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #171e22;
+  border: 1px solid #2b363b;
   transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .bento-card:hover {
-  border-color: rgba(255, 255, 255, 0.16);
-  background: #131317;
-}
-
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-up {
-  animation: fadeUp 0.3s ease-out both;
+  border-color: #3d4b52;
+  background: #171e22;
 }
 
 .readme-prose {
-  color: #d4d4d8;
+  color: #bdc8cc;
   font-size: 0.92rem;
   line-height: 1.72;
 }
@@ -61,7 +70,7 @@
 .readme-prose h3,
 .readme-prose h4 {
   font-family: var(--font-display);
-  color: #fafafa;
+  color: #e8edef;
   font-weight: 600;
   margin-top: 1.4rem;
   margin-bottom: 0.65rem;
@@ -71,13 +80,13 @@
 .readme-prose h1 {
   font-size: 1.45rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid #303b40;
 }
 
 .readme-prose h2 {
   font-size: 1.18rem;
   padding-bottom: 0.35rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid #293438;
 }
 
 .readme-prose h3 {
@@ -107,29 +116,29 @@
 }
 
 .readme-prose a {
-  color: #e4e4e7;
+  color: #a4c2cc;
   text-decoration: underline;
-  text-decoration-color: rgba(255, 255, 255, 0.35);
+  text-decoration-color: #6f8992;
   text-underline-offset: 3px;
 }
 
 .readme-prose a:hover {
-  color: #ffffff;
-  text-decoration-color: #ffffff;
+  color: #c1d5db;
+  text-decoration-color: #a4c2cc;
 }
 
 .readme-prose code {
   font-family: var(--font-mono);
   font-size: 0.84em;
-  background: rgba(255, 255, 255, 0.07);
-  color: #f4f4f5;
+  background: #222c31;
+  color: #d7e0e3;
   padding: 0.15rem 0.4rem;
   border-radius: 0.35rem;
 }
 
 .readme-prose pre {
-  background: #09090b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #12191d;
+  border: 1px solid #2b363b;
   border-radius: 0.75rem;
   padding: 1rem;
   overflow-x: auto;
@@ -143,9 +152,9 @@
 }
 
 .readme-prose blockquote {
-  border-left: 2px solid #52525b;
+  border-left: 2px solid #69818a;
   padding-left: 1rem;
-  color: #a1a1aa;
+  color: #a0adb2;
   margin-bottom: 1rem;
 }
 
@@ -158,14 +167,14 @@
 
 .readme-prose th,
 .readme-prose td {
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid #2b363b;
   padding: 0.5rem 0.75rem;
   text-align: left;
 }
 
 .readme-prose th {
-  background: rgba(255, 255, 255, 0.04);
-  color: #fafafa;
+  background: #222c31;
+  color: #e8edef;
 }
 
 .readme-prose img {
@@ -180,14 +189,31 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a0c;
+  background: #101518;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #27272a;
+  background: #303c42;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: #49585f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 4.5rem;
+  }
 }
