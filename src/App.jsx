@@ -49,7 +49,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f4f5f2] text-[#18232d]">
+    <div className="min-h-screen bg-[#101518] text-[#e8edef]">
       <Navbar
         profile={profile}
         lang={lang}

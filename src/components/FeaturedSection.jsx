@@ -25,16 +25,16 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
   if (featuredRepos.length === 0) return null;
 
   return (
-    <section id="featured" className="mx-auto max-w-7xl border-t border-[#dce2e3] px-5 py-14 sm:px-8">
+    <section id="featured" className="mx-auto max-w-7xl border-t border-[#2b363b] px-5 py-14 sm:px-8">
       <div className="mb-7 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
         <div>
-          <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#52758a] uppercase">
+          <span className="font-mono text-[11px] font-medium tracking-[0.14em] text-[#a4c2cc] uppercase">
             {t.featured.eyebrow}
           </span>
-          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#18232d] sm:text-4xl">
+          <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-[#edf2f3] sm:text-4xl">
             {t.featured.title}
           </h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#62717b]">{t.featured.subtitle}</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[#a6b3b8]">{t.featured.subtitle}</p>
         </div>
       </div>
 
@@ -60,38 +60,38 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
             >
               <div>
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[11px] font-semibold tracking-[0.08em] text-[#52758a] uppercase">
+                  <span className="text-[11px] font-semibold tracking-[0.08em] text-[#a4c2cc] uppercase">
                     {categoryLabel}
                   </span>
 
-                  <div className="flex items-center gap-3 font-mono text-xs text-[#78858c]">
+                  <div className="flex items-center gap-3 font-mono text-xs text-[#89979d]">
                     {repo.stargazers_count > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[#53616b]">
-                        <Star className="h-3.5 w-3.5 text-[#8b7853]" />
+                      <span className="inline-flex items-center gap-1 text-[#b8c4c8]">
+                        <Star className="h-3.5 w-3.5 text-[#ad9a70]" />
                         {repo.stargazers_count}
                       </span>
                     )}
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3 text-[#89969c]" />
+                      <Clock className="h-3 w-3 text-[#84939a]" />
                       {formatRelativeTime(repo.pushed_at, t.time)}
                     </span>
                   </div>
                 </div>
 
-                <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-[#18232d] transition group-hover:text-[#315f78] sm:text-xl">
+                <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-[#e3eaec] transition group-hover:text-[#c2d6dc] sm:text-xl">
                   {title}
                 </h3>
-                <p className="mt-1 truncate font-mono text-[11px] text-[#87949b]">{repo.name}</p>
+                <p className="mt-1 truncate font-mono text-[11px] text-[#84939a]">{repo.name}</p>
 
-                <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#62717b]">
+                <p className="mt-3 line-clamp-3 text-sm leading-6 text-[#a6b3b8]">
                   {description}
                 </p>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#e5e9e9] pt-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#2b363b] pt-4">
                 <div className="flex flex-wrap items-center gap-1.5">
                   {repo.language && (
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#45545d]">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#c2cdd0]">
                       <span
                         className="h-2 w-2 rounded-full"
                         style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a1a1aa' }}
@@ -102,7 +102,7 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
                   {tags.slice(0, 2).map((tag) => (
                     <span
                       key={tag}
-                      className="border-l border-[#dce2e3] pl-2 text-[11px] text-[#78858c]"
+                      className="border-l border-[#344147] pl-2 text-[11px] text-[#9aa8ad]"
                     >
                       {tag}
                     </span>
@@ -116,9 +116,9 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
                       e.stopPropagation();
                       onOpenRepo(repo);
                     }}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#d6dfe1] bg-white px-2.5 py-1.5 text-xs font-medium text-[#45545d] transition hover:border-[#afc0c6] hover:text-[#1d3c50] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#35444a] bg-[#1a2327] px-2.5 py-1.5 text-xs font-medium text-[#c1cdd0] transition hover:border-[#53656d] hover:text-[#edf2f3] cursor-pointer"
                   >
-                    <BookOpen className="h-3.5 w-3.5 text-[#7b8990]" />
+                    <BookOpen className="h-3.5 w-3.5 text-[#8a999f]" />
                     {t.featured.readMore}
                   </button>
                   <a
@@ -126,7 +126,7 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-1.5 text-xs font-medium text-[#687780] transition hover:text-[#1d3c50]"
+                    className="inline-flex items-center gap-1 rounded-md border border-transparent px-2 py-1.5 text-xs font-medium text-[#96a4a9] transition hover:text-[#e3eaec]"
                   >
                     {t.featured.openGithub}
                     <ArrowUpRight className="h-3.5 w-3.5" />
