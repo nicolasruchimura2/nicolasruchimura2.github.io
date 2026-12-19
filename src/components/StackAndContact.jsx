@@ -79,7 +79,7 @@ export function StackAndContact({ t }) {
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-2 rounded-md border border-[#42545b] bg-transparent px-4 py-2.5 text-sm font-medium text-[#d4dfe2] transition hover:border-[#63777f] hover:bg-white/[0.04] cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-md border border-[#42545b] bg-transparent px-4 py-2.5 text-sm font-medium text-[#d4dfe2] transition hover:border-[#63777f] hover:bg-[#203037] cursor-pointer"
               >
                 {copied ? (
                   <>
