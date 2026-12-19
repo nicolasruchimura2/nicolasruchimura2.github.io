@@ -94,7 +94,7 @@ export function HeroBento({
                   </h1>
                   <p className="mt-0.5 text-sm font-medium text-zinc-300">{t.hero.role}</p>
                   <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
-                    <span className="font-mono text-zinc-300">@{GITHUB_USERNAME}</span>
+                    <span className="font-mono text-zinc-300">{CONTACT_EMAIL}</span>
                     <span className="inline-flex items-center gap-1 text-zinc-500">
                       <MapPin className="h-3.5 w-3.5" />
                       {profile.location || t.hero.location}
