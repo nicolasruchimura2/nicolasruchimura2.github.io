@@ -9,7 +9,6 @@ import {
   Star,
   X,
 } from 'lucide-react';
-import { BentoCard } from './BentoCard';
 import { SectionHeader } from './SectionHeader';
 import {
   CURATED_REPO_META,
@@ -232,64 +231,108 @@ export function ProjectsExplorer({
           )}
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filteredRepos.map((repo) => {
-            const title = formatRepoTitle(repo.name, lang);
-            const description = getRepoDescription(repo, lang, t.projects.noDescription);
-            const categoryLabel = t.domains.items[repo.category] || repo.category;
+        <div className="overflow-hidden rounded-2xl border border-line bg-card">
+          <table className="w-full table-fixed text-left">
+            <colgroup>
+              <col />
+              <col className="hidden w-52 lg:table-column" />
+              <col className="hidden w-44 sm:table-column" />
+              <col className="hidden w-28 sm:table-column" />
+              <col className="hidden w-14 sm:table-column" />
+            </colgroup>
+            <thead>
+              <tr className="h-10 text-xs text-fg-3">
+                <th scope="col" className="px-5 font-normal">{t.projects.colProject}</th>
+                <th scope="col" className="hidden px-4 font-normal lg:table-cell">{t.projects.colArea}</th>
+                <th scope="col" className="hidden px-4 font-normal sm:table-cell">{t.projects.colLanguage}</th>
+                <th scope="col" className="hidden px-4 text-right font-normal sm:table-cell">{t.projects.colUpdated}</th>
+                <th scope="col" className="hidden sm:table-cell">
+                  <span className="sr-only">GitHub</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredRepos.map((repo) => {
+                const title = formatRepoTitle(repo.name, lang);
+                const description = getRepoDescription(repo, lang, t.projects.noDescription);
+                const categoryLabel = t.domains.items[repo.category] || repo.category;
+                const languageDot = (
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a3a9b8' }}
+                  />
+                );
 
-            return (
-              <BentoCard
-                key={repo.id || repo.name}
-                onClick={() => onOpenRepo(repo)}
-                className="is-interactive group flex cursor-pointer flex-col justify-between rounded-xl p-5"
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs text-fg-3">{categoryLabel}</span>
-                    <a
-                      href={repo.html_url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={(e) => e.stopPropagation()}
-                      aria-label={`Open ${repo.name} on GitHub`}
-                      className="-m-1 flex h-7 w-7 items-center justify-center rounded-md text-fg-3 transition-colors hover:bg-raised hover:text-fg"
-                    >
-                      <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                    </a>
-                  </div>
-
-                  <h3 className="mt-3 text-base leading-6 font-medium text-fg">{title}</h3>
-                  <p className="mt-1 truncate font-mono text-xs text-fg-3">{repo.name}</p>
-
-                  <p className="mt-3 line-clamp-3 text-sm leading-[22px] text-fg-2">{description}</p>
-                </div>
-
-                <div className="mt-5 flex items-center justify-between gap-2 border-t border-line pt-4 font-mono text-xs text-fg-3">
-                  <div className="flex items-center gap-3">
-                    {repo.language ? (
-                      <span className="inline-flex items-center gap-1.5 text-fg-2">
-                        <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a3a9b8' }}
-                        />
-                        {repo.language}
-                      </span>
-                    ) : (
-                      <span>{formatRepoSize(repo.size)}</span>
-                    )}
-                    {repo.stargazers_count > 0 && (
-                      <span className="tabular inline-flex items-center gap-1">
-                        <Star className="h-3.5 w-3.5" strokeWidth={1.5} />
-                        {repo.stargazers_count}
-                      </span>
-                    )}
-                  </div>
-                  <span>{formatRelativeTime(repo.pushed_at, t.time)}</span>
-                </div>
-              </BentoCard>
-            );
-          })}
+                return (
+                  <tr
+                    key={repo.id || repo.name}
+                    onClick={() => onOpenRepo(repo)}
+                    className="group cursor-pointer border-t border-line transition-colors hover:bg-[#141823]"
+                  >
+                    <td className="px-5 py-3">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenRepo(repo);
+                          }}
+                          className="min-w-0 cursor-pointer truncate rounded text-left text-sm font-medium text-fg"
+                        >
+                          {title}
+                        </button>
+                        {repo.stargazers_count > 0 && (
+                          <span className="tabular inline-flex shrink-0 items-center gap-1 font-mono text-xs text-fg-3">
+                            <Star className="h-3.5 w-3.5" strokeWidth={1.5} />
+                            {repo.stargazers_count}
+                          </span>
+                        )}
+                      </div>
+                      <p className="mt-1 truncate text-[13px] leading-5 text-fg-3">{description}</p>
+                      <p className="mt-1 flex items-center gap-2 font-mono text-xs text-fg-3 sm:hidden">
+                        {repo.language ? (
+                          <>
+                            {languageDot}
+                            {repo.language}
+                          </>
+                        ) : (
+                          formatRepoSize(repo.size)
+                        )}
+                        <span aria-hidden="true">·</span>
+                        {formatRelativeTime(repo.pushed_at, t.time)}
+                      </p>
+                    </td>
+                    <td className="hidden truncate px-4 py-3 text-sm text-fg-2 lg:table-cell">{categoryLabel}</td>
+                    <td className="hidden px-4 py-3 sm:table-cell">
+                      {repo.language ? (
+                        <span className="flex min-w-0 items-center gap-2 font-mono text-xs text-fg-2">
+                          {languageDot}
+                          <span className="truncate">{repo.language}</span>
+                        </span>
+                      ) : (
+                        <span className="font-mono text-xs text-fg-3">{formatRepoSize(repo.size)}</span>
+                      )}
+                    </td>
+                    <td className="hidden px-4 py-3 text-right font-mono text-xs whitespace-nowrap text-fg-3 sm:table-cell">
+                      {formatRelativeTime(repo.pushed_at, t.time)}
+                    </td>
+                    <td className="hidden py-3 pr-4 sm:table-cell">
+                      <a
+                        href={repo.html_url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        aria-label={`Open ${repo.name} on GitHub`}
+                        className="ml-auto flex h-8 w-8 items-center justify-center rounded-md text-fg-3 transition-colors hover:bg-raised hover:text-fg"
+                      >
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                      </a>
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       )}
     </section>

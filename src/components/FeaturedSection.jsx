@@ -1,5 +1,6 @@
-import { ArrowUpRight, BookOpen, Star } from 'lucide-react';
+import { ArrowUpRight, Star } from 'lucide-react';
 import { SectionHeader } from './SectionHeader';
+import { ProjectVisual, hasProjectVisual } from './ProjectVisual';
 import {
   CURATED_REPO_META,
   formatRepoTitle,
@@ -39,33 +40,45 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
             .filter((tag) => !repo.language || tag.toLowerCase() !== repo.language.toLowerCase())
             .slice(0, 2);
           const categoryLabel = t.domains.items[repo.category] || repo.category;
+          const withVisual = hasProjectVisual(repo.name);
 
           return (
             <li
               key={repo.id || repo.name}
               onClick={() => onOpenRepo(repo)}
-              className={`group grid cursor-pointer grid-cols-1 gap-4 p-6 transition-colors hover:bg-[#141823] md:grid-cols-[176px_minmax(0,1fr)_auto] md:gap-8 ${
-                i > 0 ? 'border-t border-line' : ''
-              }`}
+              className={`group grid cursor-pointer grid-cols-1 gap-5 p-6 transition-colors hover:bg-[#141823] md:items-center md:gap-8 ${
+                withVisual
+                  ? 'md:grid-cols-[232px_minmax(0,1fr)_auto]'
+                  : 'md:grid-cols-[minmax(0,1fr)_auto]'
+              } ${i > 0 ? 'border-t border-line' : ''}`}
             >
-              <div className="flex items-center gap-3 text-sm md:flex-col md:items-start md:gap-1">
-                <span className="text-fg-2">{categoryLabel}</span>
-                <span className="font-mono text-xs text-fg-3">
-                  {formatRelativeTime(repo.pushed_at, t.time)}
-                </span>
-                {repo.stargazers_count > 0 && (
-                  <span className="tabular inline-flex items-center gap-1 font-mono text-xs text-fg-3">
-                    <Star className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    {repo.stargazers_count}
-                  </span>
-                )}
-              </div>
+              {withVisual && <ProjectVisual name={repo.name} lang={lang} />}
 
               <div className="min-w-0">
-                <h3 className="text-xl leading-7 font-medium text-fg">{title}</h3>
-                <p className="mt-2 line-clamp-3 max-w-2xl text-[15px] leading-6 text-fg-2">
-                  {description}
+                <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-3">
+                  <span className="text-fg-2">{categoryLabel}</span>
+                  <span className="font-mono">{formatRelativeTime(repo.pushed_at, t.time)}</span>
+                  {repo.stargazers_count > 0 && (
+                    <span className="tabular inline-flex items-center gap-1 font-mono">
+                      <Star className="h-3.5 w-3.5" strokeWidth={1.5} />
+                      {repo.stargazers_count}
+                    </span>
+                  )}
                 </p>
+
+                <h3 className="mt-2 text-xl leading-7 font-medium text-fg">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onOpenRepo(repo);
+                    }}
+                    className="cursor-pointer rounded text-left"
+                  >
+                    {title}
+                  </button>
+                </h3>
+                <p className="mt-2 line-clamp-3 max-w-2xl text-[15px] leading-6 text-fg-2">{description}</p>
                 <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-3">
                   {repo.language && (
                     <span className="inline-flex items-center gap-1.5 font-mono text-fg-2">
@@ -82,29 +95,17 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
                 </p>
               </div>
 
-              <div className="flex items-start gap-2">
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenRepo(repo);
-                  }}
-                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm text-fg transition-colors hover:border-line-strong"
-                >
-                  <BookOpen className="h-4 w-4 text-fg-3" strokeWidth={1.5} />
-                  {t.featured.readMore}
-                </button>
-                <a
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  className="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm text-fg-2 transition-colors hover:bg-raised hover:text-fg"
-                >
-                  {t.featured.openGithub}
-                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
-                </a>
-              </div>
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => e.stopPropagation()}
+                aria-label={`${t.featured.openGithub}: ${repo.name}`}
+                title={t.featured.openGithub}
+                className="hidden h-9 w-9 items-center justify-center rounded-lg border border-line text-fg-3 transition-colors hover:border-line-strong hover:text-fg md:flex"
+              >
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+              </a>
             </li>
           );
         })}

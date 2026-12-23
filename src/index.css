@@ -58,21 +58,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Raised surface used for cards and panels */
-.bento-card {
-  position: relative;
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
-  transition-property: border-color, background-color;
-  transition-duration: 150ms;
-  transition-timing-function: var(--ease-out);
-}
-
-.bento-card.is-interactive:hover {
-  border-color: var(--color-line-strong);
-  background: #141823;
-}
-
 /* Commit-graph signature: a hairline with small nodes */
 .commit-row {
   position: relative;

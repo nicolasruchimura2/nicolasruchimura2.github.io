@@ -101,9 +101,26 @@ export function StackAndContact({ t }) {
           </div>
         </div>
 
-        <footer className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-line pt-6 text-xs text-fg-3 sm:flex-row">
+        <footer className="mt-12 flex flex-col gap-4 border-t border-line pt-6 text-sm text-fg-3 sm:flex-row sm:items-center sm:justify-between">
           <span>© {new Date().getFullYear()} Nicolas Uchimura</span>
-          <span className="font-mono">{t.contact.footerNote}</span>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <a
+              href={`mailto:${CONTACT_EMAIL}`}
+              className="rounded font-mono text-xs transition-colors hover:text-fg"
+            >
+              {CONTACT_EMAIL}
+            </a>
+            <a
+              href={`https://github.com/${GITHUB_USERNAME}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 rounded transition-colors hover:text-fg"
+            >
+              GitHub
+              <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </a>
+            <span className="font-mono text-xs">{t.contact.footerNote}</span>
+          </div>
         </footer>
       </section>
     </>

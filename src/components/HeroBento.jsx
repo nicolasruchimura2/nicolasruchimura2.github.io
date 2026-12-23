@@ -67,7 +67,7 @@ export function HeroBento({
       id="overview"
       className="mx-auto flex max-w-6xl items-center px-4 pt-12 pb-16 sm:px-6 lg:min-h-[calc(100svh-56px)] lg:px-8 lg:py-16"
     >
-      <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16">
+      <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Text column */}
         <div className="animate-fade-up">
           <div className="flex items-center gap-4">
@@ -132,7 +132,7 @@ export function HeroBento({
             )}
           </div>
 
-          <h2 className="mt-4 max-w-[17em] text-[34px] leading-[1.1] font-medium tracking-[-0.02em] text-fg sm:text-[44px] sm:leading-[1.08]">
+          <h2 className="mt-4 max-w-[17em] text-[34px] leading-[1.1] font-medium tracking-[-0.02em] text-fg sm:text-[40px] sm:leading-[1.1]">
             {t.hero.headline}
           </h2>
 
@@ -247,7 +247,7 @@ export function HeroBento({
                         {repo.language}
                       </span>
                     )}
-                    <span className="tabular w-20 shrink-0 text-right font-mono text-xs text-fg-3">
+                    <span className="tabular w-24 shrink-0 text-right font-mono text-xs text-fg-3">
                       {formatRelativeTime(repo.pushed_at, t.time)}
                     </span>
                   </button>

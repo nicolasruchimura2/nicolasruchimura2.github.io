@@ -29,7 +29,7 @@ export const CURATED_REPO_META = {
       pt: 'Sistema distribuído para registo de incidentes no campus, gestão de equipas de manutenção e envio automático de notificações quando o estado de um incidente muda.',
       en: 'Distributed campus system for reporting incidents, managing maintenance teams, and triggering automatic notifications whenever an incident status changes.',
     },
-    tags: ['Distributed Systems', 'Notifications'],
+    tags: ['Distributed systems', 'Notifications'],
   },
   '2D-Grid-Pathfinding-Heuristic-Search-Engine': {
     displayTitle: {
@@ -43,7 +43,7 @@ export const CURATED_REPO_META = {
       pt: 'Motor de pesquisa de caminhos em grelhas 2D com algoritmos heurísticos para comparação de trajetórias ótimas e número de nós expandidos.',
       en: '2D grid pathfinding engine with heuristic search algorithms to compare optimal paths and expanded node counts.',
     },
-    tags: ['AI Search', 'Heuristics'],
+    tags: ['AI search', 'Heuristics'],
   },
   'movie-lens-ml': {
     displayTitle: {
@@ -57,7 +57,7 @@ export const CURATED_REPO_META = {
       pt: 'Sistema de recomendação sobre avaliações MovieLens com filtragem colaborativa, fatorização matricial e avaliação de métricas.',
       en: 'Recommendation system on MovieLens ratings using collaborative filtering, matrix factorization, and evaluation metrics.',
     },
-    tags: ['Machine Learning', 'Matrix Factorization'],
+    tags: ['Machine learning', 'Matrix factorization'],
   },
   'booking_sim---MonteCarlo': {
     displayTitle: {
@@ -84,6 +84,28 @@ export const CURATED_REPO_META = {
       en: 'Python notebooks for numerical and probability simulations using Monte Carlo methods.',
     },
     tags: ['Monte Carlo', 'Probability'],
+  },
+  'human-tracker': {
+    displayTitle: {
+      pt: 'Contador de Pessoas por Câmara',
+      en: 'Camera People Counter',
+    },
+    summary: {
+      pt: 'Contagem de pessoas num ambiente a partir da imagem de uma câmara.',
+      en: 'Counts the people in an environment from a camera feed.',
+    },
+    tags: ['Python', 'Camera'],
+  },
+  'nicolasruchimura2.github.io': {
+    displayTitle: {
+      pt: 'Este Portfólio',
+      en: 'This Portfolio',
+    },
+    summary: {
+      pt: 'Código-fonte deste site, feito com React, Vite e Tailwind CSS, com os repositórios carregados da API do GitHub.',
+      en: 'Source of this site, built with React, Vite and Tailwind CSS, with repositories loaded from the GitHub API.',
+    },
+    tags: ['React', 'Vite'],
   },
   'Machine-Learning-1': {
     displayTitle: {

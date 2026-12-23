@@ -1,12 +1,15 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { TRANSLATIONS } from './data/translations';
 import { useGitHubData } from './hooks/useGitHubData';
 import { Navbar } from './components/Navbar';
 import { HeroBento } from './components/HeroBento';
 import { FeaturedSection } from './components/FeaturedSection';
 import { ProjectsExplorer } from './components/ProjectsExplorer';
-import { ProjectModal } from './components/ProjectModal';
 import { StackAndContact } from './components/StackAndContact';
+
+const loadProjectModal = () =>
+  import('./components/ProjectModal').then((m) => ({ default: m.ProjectModal }));
+const ProjectModal = lazy(loadProjectModal);
 
 const LANG_STORAGE_KEY = 'nicolas_portfolio_lang';
 
@@ -28,6 +31,12 @@ export default function App() {
 
   const { profile, repos, stats, source, loading, refresh } = useGitHubData();
   const t = TRANSLATIONS[lang];
+
+  // Fetch the README viewer once the page is idle, so the first open feels instant
+  useEffect(() => {
+    const id = setTimeout(loadProjectModal, 2500);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -103,12 +112,11 @@ export default function App() {
         <StackAndContact t={t} />
       </main>
 
-      <ProjectModal
-        repo={activeRepo}
-        lang={lang}
-        t={t}
-        onClose={() => setActiveRepo(null)}
-      />
+      {activeRepo && (
+        <Suspense fallback={null}>
+          <ProjectModal repo={activeRepo} lang={lang} t={t} onClose={() => setActiveRepo(null)} />
+        </Suspense>
+      )}
     </div>
   );
 }
