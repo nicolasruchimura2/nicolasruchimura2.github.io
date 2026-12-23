@@ -1,5 +1,5 @@
 export const GITHUB_USERNAME = 'nicolasruchimura2';
-export const CONTACT_EMAIL = 'nicolasruchimura@gmail.com';
+export const CONTACT_EMAIL = 'nicolas.dev@nicolasruchimura.me';
 
 export const LANGUAGE_COLORS = {
   Python: '#3572A5',

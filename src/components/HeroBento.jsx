@@ -13,7 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import profilePhoto from '../assets/profile-photo.jpg';
-import { GITHUB_USERNAME, LANGUAGE_COLORS, formatRepoTitle } from '../data/projectMetadata';
+import { CONTACT_EMAIL, GITHUB_USERNAME, LANGUAGE_COLORS, formatRepoTitle } from '../data/projectMetadata';
 import { formatRelativeTime } from '../utils/formatters';
 
 const DOMAIN_ICONS = {
@@ -87,7 +87,12 @@ export function HeroBento({
               <h1 className="text-base font-medium text-fg">{profile.name || 'Nicolas Uchimura'}</h1>
               <p className="mt-1 text-sm text-fg-2">{t.hero.role}</p>
               <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-3">
-                <span className="font-mono text-xs">@{GITHUB_USERNAME}</span>
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="rounded font-mono text-xs break-all transition-colors hover:text-fg sm:break-normal"
+                >
+                  {CONTACT_EMAIL}
+                </a>
                 <span className="inline-flex items-center gap-1">
                   <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} />
                   {profile.location || t.hero.location}

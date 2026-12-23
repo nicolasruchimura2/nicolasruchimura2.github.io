@@ -129,7 +129,7 @@ export function ProjectsExplorer({
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                aria-label="Clear search"
+                aria-label={t.projects.clearSearch}
                 className="absolute top-1/2 right-2 flex h-6 w-6 -translate-y-1/2 cursor-pointer items-center justify-center rounded text-fg-3 transition-colors hover:text-fg"
               >
                 <X className="h-4 w-4" strokeWidth={1.5} />
