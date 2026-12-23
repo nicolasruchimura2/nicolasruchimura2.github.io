@@ -49,7 +49,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0a0a0c] text-zinc-100">
+    <div className="min-h-screen bg-page text-fg">
       <Navbar
         profile={profile}
         lang={lang}
@@ -63,13 +63,16 @@ export default function App() {
       <main>
         <HeroBento
           profile={profile}
+          repos={repos}
           stats={stats}
+          lang={lang}
           t={t}
           loading={loading}
           onRefresh={refresh}
           onSelectCategory={jumpToProjectsWithCategory}
           onSelectLanguage={jumpToProjectsWithLanguage}
           activeLanguage={selectedLanguage}
+          onOpenRepo={setActiveRepo}
         />
 
         <FeaturedSection

@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { Check, Code2, Copy, Cpu, ExternalLink, Mail, Server } from 'lucide-react';
-import { BentoCard } from './BentoCard';
+import { ArrowUpRight, Check, Code2, Copy, Cpu, Mail, Server } from 'lucide-react';
+import { SectionHeader } from './SectionHeader';
 import { CONTACT_EMAIL, GITHUB_USERNAME } from '../data/projectMetadata';
 
 const GROUP_ICONS = [Code2, Server, Cpu];
@@ -20,104 +20,88 @@ export function StackAndContact({ t }) {
 
   return (
     <>
-      <section id="stack" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-        <div className="mb-6">
-          <span className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase">
-            {t.stack.eyebrow}
-          </span>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            {t.stack.title}
-          </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">{t.stack.subtitle}</p>
-        </div>
+      <section id="stack" className="mx-auto max-w-6xl scroll-mt-14 px-4 py-16 sm:px-6 lg:px-8">
+        <SectionHeader eyebrow={t.stack.eyebrow} title={t.stack.title} subtitle={t.stack.subtitle} />
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div className="rounded-2xl border border-line bg-card">
           {t.stack.groups.map((group, idx) => {
             const Icon = GROUP_ICONS[idx % GROUP_ICONS.length];
             return (
-              <BentoCard key={group.title} className="p-6">
-                <div className="flex items-center gap-2.5">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] bg-white/[0.03] text-zinc-300">
-                    <Icon className="h-4 w-4" />
-                  </span>
-                  <h3 className="font-display text-base font-semibold text-zinc-100">
-                    {group.title}
-                  </h3>
-                </div>
+              <div
+                key={group.title}
+                className={`grid grid-cols-1 gap-4 p-6 md:grid-cols-[232px_minmax(0,1fr)] md:gap-8 ${
+                  idx > 0 ? 'border-t border-line' : ''
+                }`}
+              >
+                <h3 className="flex h-8 items-center gap-2 text-sm font-medium text-fg">
+                  <Icon className="h-4 w-4 text-fg-3" strokeWidth={1.5} />
+                  {group.title}
+                </h3>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <ul className="flex flex-wrap gap-2">
                   {group.items.map((item) => (
-                    <span
+                    <li
                       key={item}
-                      className="rounded-lg border border-white/[0.07] bg-black/40 px-2.5 py-1.5 font-mono text-xs text-zinc-300"
+                      className="flex h-8 items-center rounded-md border border-line bg-raised px-3 font-mono text-xs text-fg-2"
                     >
                       {item}
-                    </span>
+                    </li>
                   ))}
-                </div>
-              </BentoCard>
+                </ul>
+              </div>
             );
           })}
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-6xl px-4 pt-6 pb-16 sm:px-6">
-        <BentoCard className="p-7 sm:p-9">
-          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+      <section id="contact" className="mx-auto max-w-6xl scroll-mt-14 px-4 pt-16 pb-12 sm:px-6 lg:px-8">
+        <div className="rounded-2xl border border-line bg-card p-6 sm:p-10">
+          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div className="max-w-2xl">
-              <span className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase">
-                {t.contact.eyebrow}
-              </span>
-              <h2 className="mt-2 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
+              <p className="font-mono text-xs text-fg-3">{t.contact.eyebrow}</p>
+              <h2 className="mt-2 text-[28px] leading-9 font-medium tracking-[-0.01em] text-fg">
                 {t.contact.title}
               </h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
-                {t.contact.subtitle}
-              </p>
-              <p className="mt-3 font-mono text-xs text-zinc-300">{CONTACT_EMAIL}</p>
+              <p className="mt-3 text-[15px] leading-6 text-fg-2">{t.contact.subtitle}</p>
+              <p className="mt-4 font-mono text-sm text-fg">{CONTACT_EMAIL}</p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="flex flex-wrap items-center gap-3">
               <a
                 href={`mailto:${CONTACT_EMAIL}`}
-                className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-white"
+                className="inline-flex h-11 items-center gap-2 rounded-lg bg-fg px-5 text-sm font-medium text-page shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-[background-color,transform] hover:bg-white active:scale-[0.98]"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4" strokeWidth={1.5} />
                 {t.contact.emailBtn}
               </a>
 
               <button
                 type="button"
                 onClick={handleCopy}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:text-white cursor-pointer"
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-line bg-raised px-5 text-sm font-medium text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[border-color,transform] hover:border-line-strong active:scale-[0.98]"
               >
                 {copied ? (
-                  <>
-                    <Check className="h-4 w-4 text-zinc-100" />
-                    <span className="text-zinc-100">{t.hero.copied}</span>
-                  </>
+                  <Check className="h-4 w-4 text-positive" strokeWidth={1.5} />
                 ) : (
-                  <>
-                    <Copy className="h-4 w-4 text-zinc-400" />
-                    <span>{t.contact.copyBtn}</span>
-                  </>
+                  <Copy className="h-4 w-4 text-fg-3" strokeWidth={1.5} />
                 )}
+                <span>{copied ? t.hero.copied : t.contact.copyBtn}</span>
               </button>
 
               <a
                 href={`https://github.com/${GITHUB_USERNAME}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-transparent px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:text-white"
+                className="inline-flex h-11 items-center gap-1 rounded-lg px-3 text-sm text-fg-2 transition-colors hover:text-fg"
               >
-                <span>{t.contact.githubBtn}</span>
-                <ExternalLink className="h-4 w-4 text-zinc-400" />
+                {t.contact.githubBtn}
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
               </a>
             </div>
           </div>
-        </BentoCard>
+        </div>
 
-        <footer className="mt-10 flex flex-col items-center justify-between gap-2 border-t border-white/[0.06] pt-6 text-xs text-zinc-500 sm:flex-row">
+        <footer className="mt-12 flex flex-col items-center justify-between gap-2 border-t border-line pt-6 text-xs text-fg-3 sm:flex-row">
           <span>© {new Date().getFullYear()} Nicolas Uchimura</span>
           <span className="font-mono">{t.contact.footerNote}</span>
         </footer>

@@ -4,7 +4,7 @@ export const CONTACT_EMAIL = 'nicolasruchimura@gmail.com';
 export const LANGUAGE_COLORS = {
   Python: '#3572A5',
   'Jupyter Notebook': '#DA5B0B',
-  C: '#555555',
+  C: '#8a919e',
   'C++': '#f34b7d',
   Java: '#b07219',
   JavaScript: '#f1e05a',

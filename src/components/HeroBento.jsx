@@ -1,22 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownRight,
+  ArrowUpRight,
   BrainCircuit,
-  Check,
   ChevronDown,
-  Copy,
   Cpu,
-  ExternalLink,
-  GitBranch,
   Globe,
   MapPin,
   RefreshCw,
   Server,
   TrendingUp,
+  X,
 } from 'lucide-react';
 import profilePhoto from '../assets/profile-photo.jpg';
-import { BentoCard } from './BentoCard';
-import { CONTACT_EMAIL, GITHUB_USERNAME, LANGUAGE_COLORS } from '../data/projectMetadata';
+import { GITHUB_USERNAME, LANGUAGE_COLORS, formatRepoTitle } from '../data/projectMetadata';
 import { formatRelativeTime } from '../utils/formatters';
 
 const DOMAIN_ICONS = {
@@ -27,17 +24,21 @@ const DOMAIN_ICONS = {
   lowlevel: Cpu,
 };
 
+const ICON = { className: 'h-4 w-4', strokeWidth: 1.5 };
+
 export function HeroBento({
   profile,
+  repos,
   stats,
+  lang,
   t,
   loading,
   onRefresh,
   onSelectCategory,
   onSelectLanguage,
   activeLanguage,
+  onOpenRepo,
 }) {
-  const [copiedEmail, setCopiedEmail] = useState(false);
   const [showOpportunity, setShowOpportunity] = useState(false);
   const opportunityRef = useRef(null);
 
@@ -59,287 +60,257 @@ export function HeroBento({
     };
   }, [showOpportunity]);
 
-  const handleCopyEmail = async () => {
-    try {
-      await navigator.clipboard.writeText(CONTACT_EMAIL);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2200);
-    } catch {
-      window.location.href = `mailto:${CONTACT_EMAIL}`;
-    }
-  };
+  const recentRepos = repos.filter((r) => !r.isMeta).slice(0, 5);
 
   return (
-    <section id="overview" className="mx-auto max-w-6xl px-4 pt-10 pb-6 sm:px-6 sm:pt-12">
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <BentoCard className="animate-fade-up !overflow-visible flex flex-col justify-between p-6 sm:p-8 lg:col-span-7 lg:row-span-2">
-          <div>
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="flex items-center gap-4 sm:gap-5">
-                <div
-                  onContextMenu={(e) => e.preventDefault()}
-                  onDragStart={(e) => e.preventDefault()}
-                  className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-zinc-900 ring-1 ring-white/15 select-none sm:h-24 sm:w-24"
-                >
-                  <div
-                    role="img"
-                    aria-label={profile.name || 'Nicolas Uchimura'}
-                    style={{ backgroundImage: `url(${profilePhoto})` }}
-                    className="h-full w-full bg-cover bg-center pointer-events-none select-none"
-                  />
-                </div>
-                <div>
-                  <h1 className="font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                    {profile.name || 'Nicolas Uchimura'}
-                  </h1>
-                  <p className="mt-0.5 text-sm font-medium text-zinc-300">{t.hero.role}</p>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-zinc-400">
-                    <span className="font-mono text-zinc-300">@{GITHUB_USERNAME}</span>
-                    <span className="inline-flex items-center gap-1 text-zinc-500">
-                      <MapPin className="h-3.5 w-3.5" />
-                      {profile.location || t.hero.location}
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="relative" ref={opportunityRef}>
-                <button
-                  type="button"
-                  onClick={() => setShowOpportunity((prev) => !prev)}
-                  aria-expanded={showOpportunity}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.07] hover:text-white cursor-pointer"
-                >
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  <span>{t.hero.available}</span>
-                  <ChevronDown
-                    className={`h-3.5 w-3.5 text-zinc-400 transition-transform ${
-                      showOpportunity ? 'rotate-180 text-zinc-200' : ''
-                    }`}
-                  />
-                </button>
-
-                {showOpportunity && (
-                  <div className="animate-fade-up absolute top-full left-0 z-30 mt-2 w-64 rounded-xl border border-white/15 bg-[#16161a] p-3.5 shadow-2xl">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-semibold text-white">
-                        {t.hero.opportunityTitle}
-                      </span>
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-                      {t.hero.opportunityDetail}
-                    </p>
-                    <a
-                      href="#contact"
-                      onClick={() => setShowOpportunity(false)}
-                      className="mt-2.5 inline-flex items-center gap-1 text-xs font-medium text-zinc-200 underline decoration-white/30 underline-offset-4 transition hover:text-white"
-                    >
-                      {t.hero.opportunityCta}
-                      <ArrowDownRight className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                )}
-              </div>
+    <section
+      id="overview"
+      className="mx-auto flex max-w-6xl items-center px-4 pt-12 pb-16 sm:px-6 lg:min-h-[calc(100svh-56px)] lg:px-8 lg:py-16"
+    >
+      <div className="grid w-full grid-cols-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16">
+        {/* Text column */}
+        <div className="animate-fade-up">
+          <div className="flex items-center gap-4">
+            <div
+              onContextMenu={(e) => e.preventDefault()}
+              onDragStart={(e) => e.preventDefault()}
+              className="h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-card ring-1 ring-line-strong select-none"
+            >
+              <div
+                role="img"
+                aria-label={profile.name || 'Nicolas Uchimura'}
+                style={{ backgroundImage: `url(${profilePhoto})` }}
+                className="pointer-events-none h-full w-full bg-cover bg-center select-none"
+              />
             </div>
-
-            <h2 className="mt-7 font-display text-2xl leading-[1.2] font-semibold tracking-tight text-zinc-100 sm:text-[32px]">
-              {t.hero.headline}
-            </h2>
-
-            <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
-              {t.hero.bio}
-            </p>
+            <div className="min-w-0">
+              <h1 className="text-base font-medium text-fg">{profile.name || 'Nicolas Uchimura'}</h1>
+              <p className="mt-1 text-sm text-fg-2">{t.hero.role}</p>
+              <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fg-3">
+                <span className="font-mono text-xs">@{GITHUB_USERNAME}</span>
+                <span className="inline-flex items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  {profile.location || t.hero.location}
+                </span>
+              </p>
+            </div>
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-2.5">
+          <div className="relative mt-10" ref={opportunityRef}>
+            <button
+              type="button"
+              onClick={() => setShowOpportunity((prev) => !prev)}
+              aria-expanded={showOpportunity}
+              className="-ml-2 inline-flex h-8 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-fg-2 transition-colors hover:bg-raised hover:text-fg"
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-positive" />
+              {t.hero.available}
+              <ChevronDown
+                className={`h-3.5 w-3.5 text-fg-3 transition-transform ${showOpportunity ? 'rotate-180' : ''}`}
+                strokeWidth={1.5}
+              />
+            </button>
+
+            {showOpportunity && (
+              <div className="animate-pop absolute top-full left-0 z-30 mt-2 w-72 rounded-xl border border-line-strong bg-card p-4 shadow-xl shadow-black/40">
+                <p className="text-sm font-medium text-fg">{t.hero.opportunityTitle}</p>
+                <p className="mt-1 text-sm text-fg-2">{t.hero.opportunityDetail}</p>
+                <a
+                  href="#contact"
+                  onClick={() => setShowOpportunity(false)}
+                  className="mt-3 inline-flex items-center gap-1 rounded text-sm text-accent transition-colors hover:text-fg"
+                >
+                  {t.hero.opportunityCta}
+                  <ArrowDownRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+                </a>
+              </div>
+            )}
+          </div>
+
+          <h2 className="mt-4 max-w-[17em] text-[34px] leading-[1.1] font-medium tracking-[-0.02em] text-fg sm:text-[44px] sm:leading-[1.08]">
+            {t.hero.headline}
+          </h2>
+
+          <p className="mt-6 max-w-[36rem] text-base leading-7 text-fg-2 sm:text-lg sm:leading-[30px]">
+            {t.hero.bio}
+          </p>
+
+          <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-lg bg-zinc-100 px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-white"
+              className="inline-flex h-11 items-center gap-2 rounded-lg bg-fg px-5 text-sm font-medium text-page shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] transition-[background-color,transform] hover:bg-white active:scale-[0.98]"
             >
               {t.hero.ctaProjects}
-              <ArrowDownRight className="h-4 w-4" />
+              <ArrowDownRight {...ICON} />
             </a>
-
             <a
               href={profile.html_url || `https://github.com/${GITHUB_USERNAME}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/12 bg-white/[0.03] px-4 py-2.5 text-sm font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.07] hover:text-white"
+              className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-raised px-5 text-sm font-medium text-fg shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[border-color,transform] hover:border-line-strong active:scale-[0.98]"
             >
               {t.hero.ctaGithub}
-              <ExternalLink className="h-3.5 w-3.5 text-zinc-400" />
+              <ArrowUpRight className="h-4 w-4 text-fg-3" strokeWidth={1.5} />
             </a>
-
-            <button
-              type="button"
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-transparent px-4 py-2.5 text-sm font-medium text-zinc-300 transition hover:border-white/25 hover:text-white cursor-pointer"
-            >
-              {copiedEmail ? (
-                <>
-                  <Check className="h-4 w-4 text-zinc-100" />
-                  <span className="text-zinc-100">{t.hero.copied}</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5 text-zinc-400" />
-                  <span>{t.hero.ctaCopyEmail}</span>
-                </>
-              )}
-            </button>
           </div>
-        </BentoCard>
 
-        <BentoCard className="animate-fade-up flex flex-col justify-between p-5 sm:p-6 lg:col-span-5">
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="font-display text-sm font-semibold text-zinc-100">
-              {t.telemetry.title}
-            </h3>
+          <div className="mt-12 border-t border-line pt-6">
+            <p className="text-sm text-fg-3">{t.domains.title}</p>
+            <div className="mt-3 -ml-2 flex flex-wrap gap-1">
+              {Object.entries(t.domains.items).map(([key, label]) => {
+                const Icon = DOMAIN_ICONS[key] || Server;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => onSelectCategory(key)}
+                    title={t.domains.subtitle}
+                    className="group inline-flex h-8 cursor-pointer items-center gap-2 rounded-md px-2 text-sm text-fg-2 transition-colors hover:bg-raised hover:text-fg"
+                  >
+                    <Icon className="h-4 w-4 text-fg-3 transition-colors group-hover:text-fg-2" strokeWidth={1.5} />
+                    {label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </div>
 
+        {/* Activity panel: the moment */}
+        <div
+          className="animate-fade-up rounded-2xl border border-line bg-card"
+          style={{ animationDelay: '60ms' }}
+        >
+          <div className="flex items-center justify-between gap-3 px-5 pt-5">
+            <div className="min-w-0">
+              <h3 className="text-sm font-medium text-fg">{t.telemetry.title}</h3>
+              <p className="mt-1 truncate font-mono text-xs text-fg-3">{t.telemetry.autoNote}</p>
+            </div>
             <button
               type="button"
               onClick={onRefresh}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition hover:border-white/20 hover:text-white disabled:opacity-50 cursor-pointer"
+              className="inline-flex h-8 shrink-0 cursor-pointer items-center gap-2 rounded-md border border-line px-3 text-xs text-fg-2 transition-colors hover:border-line-strong hover:text-fg disabled:opacity-50"
             >
-              <RefreshCw className={`h-3 w-3 ${loading ? 'animate-spin text-zinc-100' : ''}`} />
+              <RefreshCw className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`} strokeWidth={1.5} />
               {t.telemetry.syncNow}
             </button>
           </div>
 
-          <div className="mt-4 grid grid-cols-3 gap-2.5">
-            <div className="rounded-xl border border-white/[0.06] bg-black/35 p-3">
-              <div className="font-mono text-2xl font-semibold text-zinc-100">
-                {stats.totalRepos}
+          <dl className="mx-5 mt-5 grid grid-cols-3 border-y border-line">
+            {[
+              [stats.totalRepos, t.telemetry.repos],
+              [stats.languages.length, t.telemetry.languages],
+              [formatRelativeTime(stats.latestPush, t.time), t.telemetry.lastPush],
+            ].map(([value, label], i) => (
+              <div key={label} className={`py-4 ${i > 0 ? 'border-l border-line pl-4' : ''}`}>
+                <dt className="sr-only">{label}</dt>
+                <dd className="tabular truncate text-2xl leading-8 font-medium text-fg sm:text-[28px]">
+                  {value}
+                </dd>
+                <dd className="mt-1 truncate text-xs text-fg-3">{label}</dd>
               </div>
-              <div className="mt-0.5 text-[11px] text-zinc-400">{t.telemetry.repos}</div>
-            </div>
-            <div className="rounded-xl border border-white/[0.06] bg-black/35 p-3">
-              <div className="font-mono text-2xl font-semibold text-zinc-100">
-                {stats.languages.length}
-              </div>
-              <div className="mt-0.5 text-[11px] text-zinc-400">{t.telemetry.languages}</div>
-            </div>
-            <div className="rounded-xl border border-white/[0.06] bg-black/35 p-3">
-              <div className="truncate font-mono text-lg leading-8 font-semibold text-zinc-100">
-                {formatRelativeTime(stats.latestPush, t.time)}
-              </div>
-              <div className="mt-0.5 text-[11px] text-zinc-400">{t.telemetry.lastPush}</div>
-            </div>
-          </div>
-
-          <div className="mt-4 space-y-2 border-t border-white/[0.06] pt-3.5 text-xs">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="text-zinc-500">{t.telemetry.educationLabel}</span>
-              <span className="text-right font-medium text-zinc-200">
-                {t.telemetry.educationValue}
-              </span>
-            </div>
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="text-zinc-500">{t.telemetry.focusLabel}</span>
-              <span className="text-right font-medium text-zinc-200">
-                {t.telemetry.focusValue}
-              </span>
-            </div>
-          </div>
-
-          <p className="mt-3.5 flex items-center gap-1.5 font-mono text-[11px] text-zinc-500">
-            <GitBranch className="h-3 w-3 shrink-0" />
-            <span className="truncate">{t.telemetry.autoNote}</span>
-          </p>
-        </BentoCard>
-
-        <BentoCard className="animate-fade-up flex flex-col justify-between p-5 sm:p-6 lg:col-span-5">
-          <div>
-            <h3 className="font-display text-sm font-semibold text-zinc-100">{t.domains.title}</h3>
-            <p className="mt-0.5 text-xs text-zinc-500">{t.domains.subtitle}</p>
-          </div>
-
-          <div className="mt-4 flex flex-wrap gap-2">
-            {Object.entries(t.domains.items).map(([key, label]) => {
-              const Icon = DOMAIN_ICONS[key] || Server;
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => onSelectCategory(key)}
-                  className="group inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-white/[0.02] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:bg-white/[0.07] hover:text-white cursor-pointer"
-                >
-                  <Icon className="h-3.5 w-3.5 text-zinc-500 transition group-hover:text-zinc-200" />
-                  {label}
-                </button>
-              );
-            })}
-          </div>
-        </BentoCard>
-
-        <BentoCard className="animate-fade-up p-5 sm:p-6 lg:col-span-12">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h3 className="font-display text-sm font-semibold text-zinc-100">
-                {t.languagesCard.title}
-              </h3>
-              <p className="mt-0.5 text-xs text-zinc-500">{t.languagesCard.subtitle}</p>
-            </div>
-            {activeLanguage !== 'all' && (
-              <button
-                type="button"
-                onClick={() => onSelectLanguage('all')}
-                className="rounded-md border border-white/15 bg-white/[0.06] px-2.5 py-1 text-xs font-medium text-zinc-200 transition hover:bg-white/[0.12] cursor-pointer"
-              >
-                {t.languagesCard.allLanguages} ×
-              </button>
-            )}
-          </div>
-
-          <div className="mt-4 flex h-2 w-full overflow-hidden rounded-full bg-zinc-800/90">
-            {stats.languages.map((langItem) => (
-              <button
-                key={langItem.name}
-                type="button"
-                title={`${langItem.name}: ${langItem.count} (${langItem.percent}%)`}
-                onClick={() => onSelectLanguage(langItem.name)}
-                style={{
-                  width: `${Math.max(langItem.percent, 3)}%`,
-                  backgroundColor: LANGUAGE_COLORS[langItem.name] || '#a1a1aa',
-                }}
-                className="h-full transition-opacity hover:opacity-80 cursor-pointer"
-              />
             ))}
+          </dl>
+
+          <div className="px-5 pt-5">
+            <p className="text-xs text-fg-3">{t.telemetry.recent}</p>
+            <ol className="mt-2">
+              {recentRepos.map((repo, i) => (
+                <li key={repo.id || repo.name} className="commit-row">
+                  <button
+                    type="button"
+                    onClick={() => onOpenRepo(repo)}
+                    className="group flex h-10 w-full cursor-pointer items-center gap-3 rounded-md text-left"
+                  >
+                    <span className="relative z-10 flex w-4 shrink-0 justify-center">
+                      <span
+                        className={`h-2 w-2 rounded-full border ${
+                          i === 0 ? 'border-accent bg-accent' : 'border-fg-3 bg-card'
+                        }`}
+                      />
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-sm text-fg-2 transition-colors group-hover:text-fg">
+                      {formatRepoTitle(repo.name, lang)}
+                    </span>
+                    {repo.language && (
+                      <span className="hidden shrink-0 items-center gap-1.5 font-mono text-xs text-fg-3 sm:inline-flex">
+                        <span
+                          className="h-1.5 w-1.5 rounded-full"
+                          style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a3a9b8' }}
+                        />
+                        {repo.language}
+                      </span>
+                    )}
+                    <span className="tabular w-20 shrink-0 text-right font-mono text-xs text-fg-3">
+                      {formatRelativeTime(repo.pushed_at, t.time)}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ol>
           </div>
 
-          <div className="mt-4 flex flex-wrap gap-2">
-            {stats.languages.map((langItem) => {
-              const isSelected = activeLanguage === langItem.name;
-              return (
+          <div className="mt-4 border-t border-line px-5 py-5">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs text-fg-3">{t.languagesCard.subtitle}</p>
+              {activeLanguage !== 'all' && (
+                <button
+                  type="button"
+                  onClick={() => onSelectLanguage('all')}
+                  className="inline-flex cursor-pointer items-center gap-1 rounded text-xs text-accent transition-colors hover:text-fg"
+                >
+                  {t.languagesCard.allLanguages}
+                  <X className="h-3 w-3" strokeWidth={1.5} />
+                </button>
+              )}
+            </div>
+
+            <div className="mt-3 flex h-2 w-full gap-0.5 overflow-hidden rounded-sm">
+              {stats.languages.map((langItem) => (
                 <button
                   key={langItem.name}
                   type="button"
-                  onClick={() => onSelectLanguage(isSelected ? 'all' : langItem.name)}
-                  className={`inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs transition cursor-pointer ${
-                    isSelected
-                      ? 'border-zinc-200 bg-zinc-100 text-zinc-950 font-medium'
-                      : 'border-white/[0.08] bg-white/[0.02] text-zinc-300 hover:border-white/20 hover:bg-white/[0.05]'
+                  title={`${langItem.name}: ${langItem.count} (${langItem.percent}%)`}
+                  aria-label={`${langItem.name} ${langItem.percent}%`}
+                  onClick={() => onSelectLanguage(langItem.name)}
+                  style={{
+                    width: `${Math.max(langItem.percent, 3)}%`,
+                    backgroundColor: LANGUAGE_COLORS[langItem.name] || '#a3a9b8',
+                  }}
+                  className={`h-full cursor-pointer transition-opacity hover:opacity-80 ${
+                    activeLanguage !== 'all' && activeLanguage !== langItem.name ? 'opacity-30' : ''
                   }`}
-                >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: LANGUAGE_COLORS[langItem.name] || '#a1a1aa' }}
-                  />
-                  <span>{langItem.name}</span>
-                  <span
-                    className={`font-mono text-[11px] ${
-                      isSelected ? 'text-zinc-700' : 'text-zinc-500'
-                    }`}
-                  >
-                    {langItem.count} · {langItem.percent}%
-                  </span>
-                </button>
-              );
-            })}
+                />
+              ))}
+            </div>
+
+            <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-3">
+              {stats.languages.map((langItem) => {
+                const isSelected = activeLanguage === langItem.name;
+                return (
+                  <li key={langItem.name}>
+                    <button
+                      type="button"
+                      onClick={() => onSelectLanguage(isSelected ? 'all' : langItem.name)}
+                      aria-pressed={isSelected}
+                      className={`flex h-7 w-full cursor-pointer items-center gap-2 rounded text-left text-xs transition-colors ${
+                        isSelected ? 'text-accent' : 'text-fg-2 hover:text-fg'
+                      }`}
+                    >
+                      <span
+                        className="h-2 w-2 shrink-0 rounded-full"
+                        style={{ backgroundColor: LANGUAGE_COLORS[langItem.name] || '#a3a9b8' }}
+                      />
+                      <span className="truncate">{langItem.name}</span>
+                      <span className="tabular ml-auto font-mono text-fg-3">{langItem.percent}%</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-        </BentoCard>
+        </div>
       </div>
     </section>
   );

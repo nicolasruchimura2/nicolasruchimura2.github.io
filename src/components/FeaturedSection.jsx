@@ -1,5 +1,5 @@
-import { ArrowUpRight, BookOpen, Clock, Star } from 'lucide-react';
-import { BentoCard } from './BentoCard';
+import { ArrowUpRight, BookOpen, Star } from 'lucide-react';
+import { SectionHeader } from './SectionHeader';
 import {
   CURATED_REPO_META,
   formatRepoTitle,
@@ -25,118 +25,90 @@ export function FeaturedSection({ repos, lang, t, onOpenRepo }) {
   if (featuredRepos.length === 0) return null;
 
   return (
-    <section id="featured" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
-      <div className="mb-6 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-        <div>
-          <span className="font-mono text-xs font-medium tracking-wider text-zinc-500 uppercase">
-            {t.featured.eyebrow}
-          </span>
-          <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            {t.featured.title}
-          </h2>
-          <p className="mt-1.5 max-w-2xl text-sm text-zinc-400">{t.featured.subtitle}</p>
-        </div>
-      </div>
+    <section id="featured" className="mx-auto max-w-6xl scroll-mt-14 px-4 py-16 sm:px-6 lg:px-8">
+      <SectionHeader eyebrow={t.featured.eyebrow} title={t.featured.title} subtitle={t.featured.subtitle} />
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-        {featuredRepos.map((repo) => {
+      <ol className="overflow-hidden rounded-2xl border border-line bg-card">
+        {featuredRepos.map((repo, i) => {
           const curated = CURATED_REPO_META[repo.name];
           const title = formatRepoTitle(repo.name, lang);
           const description = getRepoDescription(repo, lang, t.projects.noDescription);
           const rawTags =
-            repo.topics && repo.topics.length > 0
-              ? repo.topics.slice(0, 4)
-              : curated?.tags || [];
-          const tags = rawTags.filter(
-            (tag) => !repo.language || tag.toLowerCase() !== repo.language.toLowerCase()
-          );
+            repo.topics && repo.topics.length > 0 ? repo.topics.slice(0, 4) : curated?.tags || [];
+          const tags = rawTags
+            .filter((tag) => !repo.language || tag.toLowerCase() !== repo.language.toLowerCase())
+            .slice(0, 2);
           const categoryLabel = t.domains.items[repo.category] || repo.category;
 
           return (
-            <BentoCard
+            <li
               key={repo.id || repo.name}
               onClick={() => onOpenRepo(repo)}
-              className="group flex cursor-pointer flex-col justify-between p-6 transition hover:-translate-y-0.5"
+              className={`group grid cursor-pointer grid-cols-1 gap-4 p-6 transition-colors hover:bg-[#141823] md:grid-cols-[176px_minmax(0,1fr)_auto] md:gap-8 ${
+                i > 0 ? 'border-t border-line' : ''
+              }`}
             >
-              <div>
-                <div className="flex items-center justify-between gap-3">
-                  <span className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-0.5 text-[11px] font-medium text-zinc-300">
-                    {categoryLabel}
+              <div className="flex items-center gap-3 text-sm md:flex-col md:items-start md:gap-1">
+                <span className="text-fg-2">{categoryLabel}</span>
+                <span className="font-mono text-xs text-fg-3">
+                  {formatRelativeTime(repo.pushed_at, t.time)}
+                </span>
+                {repo.stargazers_count > 0 && (
+                  <span className="tabular inline-flex items-center gap-1 font-mono text-xs text-fg-3">
+                    <Star className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    {repo.stargazers_count}
                   </span>
-
-                  <div className="flex items-center gap-3 font-mono text-xs text-zinc-500">
-                    {repo.stargazers_count > 0 && (
-                      <span className="inline-flex items-center gap-1 text-zinc-300">
-                        <Star className="h-3.5 w-3.5" />
-                        {repo.stargazers_count}
-                      </span>
-                    )}
-                    <span className="inline-flex items-center gap-1">
-                      <Clock className="h-3 w-3" />
-                      {formatRelativeTime(repo.pushed_at, t.time)}
-                    </span>
-                  </div>
-                </div>
-
-                <h3 className="mt-4 font-display text-lg font-semibold tracking-tight text-zinc-100 transition group-hover:text-white sm:text-xl">
-                  {title}
-                </h3>
-                <p className="mt-0.5 truncate font-mono text-xs text-zinc-500">{repo.name}</p>
-
-                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-zinc-400">
-                  {description}
-                </p>
+                )}
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
-                <div className="flex flex-wrap items-center gap-1.5">
+              <div className="min-w-0">
+                <h3 className="text-xl leading-7 font-medium text-fg">{title}</h3>
+                <p className="mt-2 line-clamp-3 max-w-2xl text-[15px] leading-6 text-fg-2">
+                  {description}
+                </p>
+                <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-fg-3">
                   {repo.language && (
-                    <span className="inline-flex items-center gap-1.5 rounded-md border border-white/[0.08] bg-black/40 px-2 py-0.5 font-mono text-[11px] text-zinc-200">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-fg-2">
                       <span
                         className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a1a1aa' }}
+                        style={{ backgroundColor: LANGUAGE_COLORS[repo.language] || '#a3a9b8' }}
                       />
                       {repo.language}
                     </span>
                   )}
-                  {tags.slice(0, 2).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-md bg-white/[0.04] px-2 py-0.5 text-[11px] text-zinc-400"
-                    >
-                      {tag}
-                    </span>
+                  {tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
                   ))}
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      onOpenRepo(repo);
-                    }}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/12 bg-white/[0.04] px-2.5 py-1 text-xs font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white cursor-pointer"
-                  >
-                    <BookOpen className="h-3.5 w-3.5 text-zinc-400" />
-                    {t.featured.readMore}
-                  </button>
-                  <a
-                    href={repo.html_url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center gap-1 rounded-lg border border-white/[0.08] bg-transparent px-2.5 py-1 text-xs font-medium text-zinc-400 transition hover:border-white/20 hover:text-zinc-100"
-                  >
-                    {t.featured.openGithub}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+                </p>
               </div>
-            </BentoCard>
+
+              <div className="flex items-start gap-2">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onOpenRepo(repo);
+                  }}
+                  className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-line bg-raised px-3 text-sm text-fg transition-colors hover:border-line-strong"
+                >
+                  <BookOpen className="h-4 w-4 text-fg-3" strokeWidth={1.5} />
+                  {t.featured.readMore}
+                </button>
+                <a
+                  href={repo.html_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm text-fg-2 transition-colors hover:bg-raised hover:text-fg"
+                >
+                  {t.featured.openGithub}
+                  <ArrowUpRight className="h-4 w-4" strokeWidth={1.5} />
+                </a>
+              </div>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </section>
   );
 }
